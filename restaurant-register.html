@@ -47,7 +47,7 @@
                     </div>
                 </div>
 
-                <form id="restaurantForm" class="registration-form reveal">
+                <form id="restaurantForm" class="registration-form reveal" novalidate></form>
                     <!-- Step 1: Basic Information -->
                     <div class="form-step active" data-step="1">
                         <h2>Basic Information</h2>
@@ -190,10 +190,7 @@
 
                         <div class="form-actions">
                             <button type="button" class="btn btn-secondary" onclick="prevStep(2)">← Previous</button>
-                            <button
-  type="button"
-  class="btn btn-primary btn-submit"
-  onclick="window.location.href='restaurant-dashboard.html'">
+                           <button type="button" class="btn btn-primary btn-submit" onclick="triggerSubmit()">
   Complete Registration
 </button>
                         </div>

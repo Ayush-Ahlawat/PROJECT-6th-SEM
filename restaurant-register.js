@@ -1,123 +1,93 @@
-// ========================================
-// RESTAURANT REGISTRATION - Interactive Features
-// ========================================
+document.addEventListener("DOMContentLoaded", () => {
+    console.log("JS READY");
 
-let currentStep = 1;
+    let currentStep = 1;
 
-// Move to next step
-function nextStep(step) {
-    // Validate current step
-    if (!validateStep(currentStep)) {
-        return;
+    window.nextStep = function(step) {
+        if (!validateStep(currentStep)) return;
+        document.querySelector(`.form-step[data-step="${currentStep}"]`).classList.remove('active');
+        document.querySelector(`.progress-step[data-step="${currentStep}"]`).classList.add('completed');
+        currentStep = step;
+        document.querySelector(`.form-step[data-step="${step}"]`).classList.add('active');
+        document.querySelector(`.progress-step[data-step="${step}"]`).classList.add('active');
+        window.scrollTo({ top: 0, behavior: 'smooth' });
+    };
+
+    window.prevStep = function(step) {
+        document.querySelector(`.form-step[data-step="${currentStep}"]`).classList.remove('active');
+        document.querySelector(`.progress-step[data-step="${currentStep}"]`).classList.remove('active');
+        currentStep = step;
+        document.querySelector(`.form-step[data-step="${step}"]`).classList.add('active');
+        document.querySelector(`.progress-step[data-step="${currentStep}"]`).classList.remove('completed');
+    };
+
+    function validateStep(step) {
+        const stepEl = document.querySelector(`.form-step[data-step="${step}"]`);
+        const inputs = stepEl.querySelectorAll("input, textarea, select");
+        let valid = true;
+
+        inputs.forEach(input => {
+            if (input.hasAttribute("required") && !input.value.trim()) {
+                valid = false;
+                input.style.border = "2px solid red";
+                setTimeout(() => { input.style.border = ""; }, 2000);
+            }
+        });
+
+        if (!valid) alert("Please fill all required fields");
+        return valid;
     }
-    
-    // Hide current step
-    document.querySelector(`.form-step[data-step="${currentStep}"]`).classList.remove('active');
-    document.querySelector(`.progress-step[data-step="${currentStep}"]`).classList.add('completed');
-    
-    // Show next step
-    currentStep = step;
-    document.querySelector(`.form-step[data-step="${step}"]`).classList.add('active');
-    document.querySelector(`.progress-step[data-step="${step}"]`).classList.add('active');
-    
-    // Scroll to top
-    window.scrollTo({ top: 0, behavior: 'smooth' });
-}
 
-// Move to previous step
-function prevStep(step) {
-    // Hide current step
-    document.querySelector(`.form-step[data-step="${currentStep}"]`).classList.remove('active');
-    document.querySelector(`.progress-step[data-step="${currentStep}"]`).classList.remove('active');
-    
-    // Show previous step
-    currentStep = step;
-    document.querySelector(`.form-step[data-step="${step}"]`).classList.add('active');
-    document.querySelector(`.progress-step[data-step="${currentStep}"]`).classList.remove('completed');
-    
-    // Scroll to top
-    window.scrollTo({ top: 0, behavior: 'smooth' });
-}
+    document.getElementById("restaurantForm").addEventListener("submit", async function(e) {
+        e.preventDefault();
+        console.log("FORM SUBMITTED");
 
-// Validate current step
-function validateStep(step) {
-    const currentStepElement = document.querySelector(`.form-step[data-step="${step}"]`);
-    const inputs = currentStepElement.querySelectorAll('input[required], select[required], textarea[required]');
-    
-    let isValid = true;
-    inputs.forEach(input => {
-        if (!input.value.trim()) {
-            isValid = false;
-            input.style.borderColor = 'red';
-            setTimeout(() => {
-                input.style.borderColor = '';
-            }, 2000);
+        const terms = document.getElementById("terms");
+        if (!terms.checked) {
+            alert("Please accept Terms & Conditions");
+            return;
+        }
+
+        const name  = document.getElementById("restaurantName").value.trim();
+        const email = document.getElementById("email").value.trim();
+        const phone = document.getElementById("phoneNumber").value.trim();
+
+        console.log("Sending:", { name, email, phone });
+
+        if (!name || !email || !phone) {
+            alert("Please fill all required fields");
+            return;
+        }
+
+        try {
+            const res = await fetch("http://localhost:5000/api/auth/register", {
+                method: "POST",
+                headers: { "Content-Type": "application/json" },
+                body: JSON.stringify({ name, email, phone, password: "1234", role: "restaurant" })
+            });
+
+            const result = await res.json();
+            console.log("Response:", result);
+
+            if (result.userId) {
+                localStorage.setItem("userId", result.userId);
+                localStorage.setItem("restaurantData", JSON.stringify({ name, email, phone }));
+                alert("Registration successful");
+                window.location.href = "restaurant-dashboard.html";
+            } else {
+                alert(result.error || "Registration failed");
+            }
+        } catch (err) {
+            console.error(err);
+            alert("Server error");
         }
     });
-    
-    if (!isValid) {
-        alert('Please fill in all required fields before proceeding.');
-    }
-    
-    return isValid;
-}
 
-// Form submission
-document.getElementById('restaurantForm').addEventListener('submit', function(e) {
-    e.preventDefault();
-    
-    // Validate terms checkbox
-    const termsCheckbox = document.getElementById('terms');
-    if (!termsCheckbox.checked) {
-        alert('Please accept the Terms & Conditions to continue.');
-        return;
-    }
-    
-    // Collect form data
-    const formData = new FormData(this);
-    const data = {};
-    formData.forEach((value, key) => {
-        data[key] = value;
-    });
-    
-    // Store in localStorage (simulating backend)
-    localStorage.setItem('restaurantData', JSON.stringify(data));
-    
-    // Show success message
-    alert('Registration successful! Redirecting to your dashboard...');
-    
-    // Redirect to dashboard
-    setTimeout(() => {
-        window.location.href = 'restaurant-dashboard.html';
-    }, 1500);
-});
+    // ✅ Defined inside DOMContentLoaded but assigned to window = globally accessible
+    window.triggerSubmit = function() {
+        console.log("BUTTON CLICKED");
+        const form = document.getElementById("restaurantForm");
+        form.dispatchEvent(new Event("submit", { cancelable: true, bubbles: true }));
+    };
 
-// Input formatting
-document.getElementById('phoneNumber')?.addEventListener('input', function(e) {
-    this.value = this.value.replace(/[^0-9]/g, '').slice(0, 10);
-});
-
-document.getElementById('pincode')?.addEventListener('input', function(e) {
-    this.value = this.value.replace(/[^0-9]/g, '').slice(0, 6);
-});
-
-document.getElementById('aadhaar')?.addEventListener('input', function(e) {
-    this.value = this.value.replace(/[^0-9]/g, '').slice(0, 12);
-});
-
-document.getElementById('gstin')?.addEventListener('input', function(e) {
-    this.value = this.value.toUpperCase().slice(0, 15);
-});
-
-document.getElementById('fssai')?.addEventListener('input', function(e) {
-    this.value = this.value.replace(/[^0-9]/g, '').slice(0, 14);
-});
-
-// Page load animation
-window.addEventListener('load', () => {
-    document.body.style.opacity = '0';
-    setTimeout(() => {
-        document.body.style.transition = 'opacity 0.5s ease-in';
-        document.body.style.opacity = '1';
-    }, 100);
-});
+}); // ← only ONE closing }); now

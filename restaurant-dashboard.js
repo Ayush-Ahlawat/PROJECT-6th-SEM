@@ -1,131 +1,169 @@
-// ========================================
-// RESTAURANT DASHBOARD - Interactive Features
-// ========================================
+const userId = localStorage.getItem("userId");
 
-// Load user data on page load
+if (!userId) {
+    alert("Please login first");
+    window.location.href = "index.html";
+}
+
 window.addEventListener('load', () => {
     loadUserData();
-    loadStats();
+    loadDonations();
+    loadRequests();
 });
 
-// Load user data from localStorage
+// ✅ FIXED: keys match what register.js saves ({ name, email, phone })
 function loadUserData() {
-    const restaurantData = JSON.parse(localStorage.getItem('restaurantData') || '{}');
-    
-    if (restaurantData.restaurantName) {
-        document.getElementById('userName').textContent = restaurantData.restaurantName;
-        document.getElementById('restaurantName').textContent = restaurantData.restaurantName;
-        document.getElementById('restaurantPhone').textContent = restaurantData.phoneNumber || 'Not provided';
-        document.getElementById('restaurantEmail').textContent = restaurantData.email || 'Not provided';
-        document.getElementById('restaurantAddress').textContent = restaurantData.address || 'Not provided';
+    const data = JSON.parse(localStorage.getItem('restaurantData') || '{}');
+
+    document.getElementById('userName').textContent        = data.name  || 'Restaurant';
+    document.getElementById('restaurantName').textContent  = data.name  || '';
+    document.getElementById('restaurantPhone').textContent = data.phone || '';
+    document.getElementById('restaurantEmail').textContent = data.email || '';
+    document.getElementById('restaurantAddress').textContent = data.address || '';
+}
+
+// ✅ NEW: fetch and render donations
+async function loadDonations() {
+    const grid = document.getElementById("donationsGrid");
+
+    try {
+        const res = await fetch(`http://localhost:5000/api/food/list/${userId}`);
+        const donations = await res.json();
+
+        // Update stat card
+        document.querySelector('.stat-number').textContent = donations.length;
+
+        if (!donations.length) {
+            grid.innerHTML = "<p class='empty-state'>No donations yet. Add your first one!</p>";
+            return;
+        }
+
+        grid.innerHTML = donations.map(d => `
+            <div class="donation-card">
+                <div class="donation-icon">🍱</div>
+                <div class="donation-info">
+                    <h3>${d.food_name}</h3>
+                    <p><strong>Quantity:</strong> ${d.quantity} kg</p>
+                    <p><strong>Location:</strong> ${d.location}</p>
+                    <span class="status-badge status-${d.status}">${d.status}</span>
+                </div>
+            </div>
+        `).join('');
+
+    } catch (err) {
+        console.error("Failed to load donations:", err);
+        grid.innerHTML = "<p class='empty-state'>Could not load donations</p>";
     }
 }
 
-// Load statistics
-function loadStats() {
-    // Simulate loading stats (in real app, this would come from backend)
-    const donations = JSON.parse(localStorage.getItem('donations') || '[]');
-    
-    document.getElementById('totalDonations').textContent = donations.length + 3;
-    document.getElementById('activeDonations').textContent = donations.length;
-    document.getElementById('foodSaved').textContent = (donations.length * 15 + 45) + ' kg';
-    document.getElementById('co2Saved').textContent = (donations.length * 8 + 24) + ' kg';
+// ✅ FIXED: reload donations + close modal after adding
+document.getElementById('donationForm').addEventListener('submit', async function(e) {
+    e.preventDefault();
+
+    const food_name = document.getElementById('foodItem').value.trim();
+    const quantity  = document.getElementById('quantity').value.trim();
+    const expiry    = document.getElementById('expiryTime').value.trim();
+    const notes     = document.getElementById('foodNotes').value.trim();
+
+    if (!food_name || !quantity) {
+        alert("Food name and quantity are required");
+        return;
+    }
+
+    try {
+        const res = await fetch("http://localhost:5000/api/food/add", {
+            method: "POST",
+            headers: { "Content-Type": "application/json" },
+            body: JSON.stringify({
+                user_id: userId,
+                food_name,
+                quantity,
+                location: "Delhi",
+                expiry_time: expiry,
+                notes
+            })
+        });
+
+        const result = await res.json();
+
+        if (res.ok) {
+            closeDonationModal();
+            document.getElementById('donationForm').reset();
+            await loadDonations(); // ✅ refresh list after adding
+        } else {
+            alert(result.error || "Failed to add food");
+        }
+
+    } catch (err) {
+        console.error(err);
+        alert("Server error");
+    }
+});
+
+// NGO requests
+async function loadRequests() {
+    const container = document.getElementById("requestsList");
+
+    try {
+        const res = await fetch(`http://localhost:5000/api/request/restaurant/${userId}`);
+        const requests = await res.json();
+
+        if (!requests.length) {
+            container.innerHTML = "<p class='empty-state'>No requests yet</p>";
+            return;
+        }
+
+        container.innerHTML = requests.map(req => `
+            <div class="request-card">
+                <div class="request-header">
+                    <h3>${req.requester_name}</h3>
+                    <span class="status-badge status-${req.status}">${req.status}</span>
+                </div>
+                <div class="request-body">
+                    <p><strong>Food:</strong> ${req.food_name}</p>
+                </div>
+                <div class="request-actions">
+                    <button class="btn btn-success" onclick="acceptRequest(${req.id})">Accept</button>
+                </div>
+            </div>
+        `).join('');
+
+    } catch (err) {
+        console.error(err);
+        container.innerHTML = "<p class='empty-state'>Could not load requests</p>";
+    }
 }
 
-// Sidebar navigation
+async function acceptRequest(requestId) {
+    try {
+        const res = await fetch(`http://localhost:5000/api/request/accept/${requestId}`, {
+            method: "PUT"
+        });
+        const result = await res.json();
+        if (res.ok) {
+            loadRequests(); // refresh
+        } else {
+            alert(result.error || "Failed to accept");
+        }
+    } catch (err) {
+        alert("Server error");
+    }
+}
+
+// Sidebar
 document.querySelectorAll('.menu-item').forEach(item => {
     item.addEventListener('click', function() {
-        // Remove active class from all items
         document.querySelectorAll('.menu-item').forEach(i => i.classList.remove('active'));
-        
-        // Add active class to clicked item
         this.classList.add('active');
-        
-        // Hide all pages
         document.querySelectorAll('.page').forEach(p => p.classList.remove('active'));
-        
-        // Show selected page
-        const pageId = this.dataset.page;
-        document.getElementById(pageId).classList.add('active');
+        document.getElementById(this.dataset.page).classList.add('active');
     });
 });
 
-// Donation Modal
-function openDonationModal() {
-    document.getElementById('donationModal').classList.add('active');
-}
+function openDonationModal()  { document.getElementById('donationModal').classList.add('active'); }
+function closeDonationModal() { document.getElementById('donationModal').classList.remove('active'); }
 
-function closeDonationModal() {
-    document.getElementById('donationModal').classList.remove('active');
-    document.getElementById('donationForm').reset();
-}
-
-// Handle donation form submission
-document.getElementById('donationForm').addEventListener('submit', function(e) {
-    e.preventDefault();
-    
-    const foodItem = document.getElementById('foodItem').value;
-    const quantity = document.getElementById('quantity').value;
-    const description = document.getElementById('description').value;
-    const pickupTime = document.getElementById('pickupTime').value;
-    
-    // Create donation object
-    const donation = {
-        id: Date.now(),
-        foodItem,
-        quantity,
-        description,
-        pickupTime,
-        status: 'active',
-        createdAt: new Date().toISOString()
-    };
-    
-    // Save to localStorage
-    const donations = JSON.parse(localStorage.getItem('donations') || '[]');
-    donations.push(donation);
-    localStorage.setItem('donations', JSON.stringify(donations));
-    
-    // Update UI
-    alert('Food donation listed successfully!');
-    closeDonationModal();
-    loadStats();
-    loadDonations();
-});
-
-// Load donations
-function loadDonations() {
-    const donations = JSON.parse(localStorage.getItem('donations') || '[]');
-    const donationsGrid = document.getElementById('donationsGrid');
-    
-    if (donations.length === 0) {
-        donationsGrid.innerHTML = '<p class="empty-state">No active donations. Click "List New Food" to get started!</p>';
-        return;
-    }
-    
-    donationsGrid.innerHTML = donations.map(donation => `
-        <div class="stat-card">
-            <div>
-                <h3>${donation.foodItem}</h3>
-                <p><strong>Quantity:</strong> ${donation.quantity} kg</p>
-                <p><strong>Status:</strong> <span class="status-badge success">Active</span></p>
-            </div>
-        </div>
-    `).join('');
-}
-
-// Close modal on outside click
-document.getElementById('donationModal').addEventListener('click', function(e) {
-    if (e.target === this) {
-        closeDonationModal();
-    }
-});
-
-// Logout function
 function logout() {
-    if (confirm('Are you sure you want to logout?')) {
-        window.location.href = 'index.html';
-    }
+    localStorage.clear();
+    window.location.href = "index.html";
 }
-
-// Load donations when donations page is active
-document.querySelector('[data-page="donations"]').addEventListener('click', loadDonations);
