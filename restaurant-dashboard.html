@@ -7,6 +7,7 @@
     <link rel="stylesheet" href="restaurant-dashboard.css">
 </head>
 <body>
+
     <!-- Navigation -->
     <nav class="navbar">
         <div class="container">
@@ -23,8 +24,8 @@
         </div>
     </nav>
 
-    <!-- Dashboard Container -->
     <div class="dashboard-container">
+
         <!-- Sidebar -->
         <aside class="sidebar">
             <ul class="sidebar-menu">
@@ -53,75 +54,26 @@
 
         <!-- Main Content -->
         <main class="main-content">
-            <!-- Overview Page -->
+
+            <!-- Overview -->
             <div class="page active" id="overview">
                 <div class="page-header">
                     <h1>Dashboard Overview</h1>
                     <button class="btn btn-primary" onclick="openDonationModal()">+ List New Food</button>
                 </div>
 
-                <!-- Stats Cards -->
                 <div class="stats-grid">
                     <div class="stat-card">
                         <div class="stat-icon">🍽️</div>
                         <div class="stat-info">
-                            <div class="stat-number" id="totalDonations">0</div>
+                            <div class="stat-number">--</div>
                             <div class="stat-label">Total Donations</div>
-                        </div>
-                    </div>
-                    <div class="stat-card">
-                        <div class="stat-icon">🤝</div>
-                        <div class="stat-info">
-                            <div class="stat-number" id="activeDonations">0</div>
-                            <div class="stat-label">Active Listings</div>
-                        </div>
-                    </div>
-                    <div class="stat-card">
-                        <div class="stat-icon">⚖️</div>
-                        <div class="stat-info">
-                            <div class="stat-number" id="foodSaved">0 kg</div>
-                            <div class="stat-label">Food Saved</div>
-                        </div>
-                    </div>
-                    <div class="stat-card">
-                        <div class="stat-icon">🌱</div>
-                        <div class="stat-info">
-                            <div class="stat-number" id="co2Saved">0 kg</div>
-                            <div class="stat-label">CO₂ Reduced</div>
-                        </div>
-                    </div>
-                </div>
-
-                <!-- Recent Activity -->
-                <div class="section-card">
-                    <h2>Recent Activity</h2>
-                    <div class="activity-list" id="activityList">
-                        <div class="activity-item">
-                            <div class="activity-icon">✅</div>
-                            <div class="activity-info">
-                                <div class="activity-title">Food Successfully Donated</div>
-                                <div class="activity-meta">Hope Foundation • 15 kg • 2 hours ago</div>
-                            </div>
-                        </div>
-                        <div class="activity-item">
-                            <div class="activity-icon">📥</div>
-                            <div class="activity-info">
-                                <div class="activity-title">New Request Received</div>
-                                <div class="activity-meta">Community Kitchen • 10 kg • 5 hours ago</div>
-                            </div>
-                        </div>
-                        <div class="activity-item">
-                            <div class="activity-icon">🍴</div>
-                            <div class="activity-info">
-                                <div class="activity-title">Food Listed</div>
-                                <div class="activity-meta">Rice & Curry • 20 kg • Yesterday</div>
-                            </div>
                         </div>
                     </div>
                 </div>
             </div>
 
-            <!-- Donations Page -->
+            <!-- Donations -->
             <div class="page" id="donations">
                 <div class="page-header">
                     <h1>Active Donations</h1>
@@ -129,160 +81,88 @@
                 </div>
 
                 <div class="donations-grid" id="donationsGrid">
-                    <!-- Donation cards will be dynamically added here -->
-                    <p class="empty-state">No active donations. Click "List New Food" to get started!</p>
+                    <p class="empty-state">No donations yet</p>
                 </div>
             </div>
 
-            <!-- Requests Page -->
-            <div class="request-card">
-    <div class="request-header">
-        <div class="ngo-info">
-            <h3>ANK NGO</h3>
-            <p>📍 T 20/9 C, DLF Phase 3, Nathupur, Sector 24, Gurugram • 5.5 km away</p>
-        </div>
-        <span class="request-time">Recently</span>
-    </div>
-    <div class="request-body">
-        <p><strong>Requested:</strong> Cooked Food / Raw Items</p>
-        <p><strong>Quantity:</strong> 10-25 kg</p>
-        <p><strong>Serves:</strong> ~60 people</p>
-        <p><strong>Pickup Time:</strong> Flexible</p>
-    </div>
-    <div class="request-actions">
-        <button class="btn btn-success">Accept Request</button>
-        <button class="btn btn-secondary">View Details</button>
+            <!-- 🔥 REQUESTS PAGE (FIXED) -->
+            <div class="page" id="requests">
+                <div class="page-header">
+                    <h1>NGO Requests</h1>
+                </div>
 
-        <!-- NEW MAP BUTTON -->
-        <a href="https://www.google.com/maps/place/ANK+NGO-+Free+Digital+Marketing,+Spoken+English+and+Basic+Computer+Course+(CSR+Initiative)/@28.4901174,77.0670319,14z/data=!4m6!3m5!1s0x390d19791d06171f:0xa9b3535bc6a1d4ef!8m2!3d28.4901101!4d77.1030741!16s%2Fg%2F11hy9srmfc?entry=ttu&g_ep=EgoyMDI2MDMyNC4wIKXMDSoASAFQAw%3D%3D"
-           target="_blank"
-           class="btn btn-map">Directions</a>
-    </div>
-</div>
+                <!-- 🔥 Dynamic data here -->
+                <div class="requests-list" id="requestsList"></div>
+            </div>
 
-
-<div class="request-card">
-    <div class="request-header">
-        <div class="ngo-info">
-            <h3>Baba Sundernath Gaushala</h3>
-            <p>📍 415E, Ambedkar Colony, Sector 28, Chakkarpur, Gurugram • 4.4 km away</p>
-        </div>
-        <span class="request-time">Recently</span>
-    </div>
-    <div class="request-body">
-        <p><strong>Requested:</strong> Food / Fodder</p>
-        <p><strong>Quantity:</strong> 15-30 kg</p>
-        <p><strong>Serves:</strong> Animals & People</p>
-        <p><strong>Pickup Time:</strong> Anytime</p>
-    </div>
-    <div class="request-actions">
-        <button class="btn btn-success">Accept Request</button>
-        <button class="btn btn-secondary">View Details</button>
-
-        <!-- NEW MAP BUTTON -->
-        <a href="https://www.google.com/maps/place/Baba+sundernath+Gaushala/@28.4713377,77.0904065,13z/data=!4m6!3m5!1s0x390d190018b39b31:0x8e2bfac0fba4b29e!8m2!3d28.4713256!4d77.0903114!16s%2Fg%2F11ltqhw6gm?entry=ttu&g_ep=EgoyMDI2MDMyNC4wIKXMDSoASAFQAw%3D%3D"
-           target="_blank"
-           class="btn btn-map">Directions</a>
-    </div>
-</div>
-                        
-
-            <!-- History Page -->
+            <!-- History -->
             <div class="page" id="history">
                 <div class="page-header">
-                    <h1>Donation History</h1>
+                    <h1>History</h1>
                 </div>
-
-                <div class="history-table">
-                    <table>
-                        <thead>
-                            <tr>
-                                <th>Date</th>
-                                <th>Food Item</th>
-                                <th>Quantity</th>
-                                <th>Recipient</th>
-                                <th>Status</th>
-                            </tr>
-                        </thead>
-                        <tbody>
-                            <tr>
-                                <td>Feb 01, 2026</td>
-                                <td>Rice & Curry</td>
-                                <td>15 kg</td>
-                                <td>Hope Foundation</td>
-                                <td><span class="status-badge success">Completed</span></td>
-                            </tr>
-                            <tr>
-                                <td>Jan 31, 2026</td>
-                                <td>Bread & Sandwiches</td>
-                                <td>8 kg</td>
-                                <td>Community Kitchen</td>
-                                <td><span class="status-badge success">Completed</span></td>
-                            </tr>
-                            <tr>
-                                <td>Jan 30, 2026</td>
-                                <td>Mixed Vegetables</td>
-                                <td>12 kg</td>
-                                <td>Helping Hands NGO</td>
-                                <td><span class="status-badge success">Completed</span></td>
-                            </tr>
-                        </tbody>
-                    </table>
-                </div>
+                <p>No history yet</p>
             </div>
 
-            <!-- Profile Page -->
+            <!-- Profile -->
             <div class="page" id="profile">
                 <div class="page-header">
                     <h1>Settings</h1>
                 </div>
 
                 <div class="profile-section">
-                    <h2>Restaurant Information</h2>
-                    <div class="profile-info" id="profileInfo">
-                        <p><strong>Restaurant Name:</strong> <span id="restaurantName">Loading...</span></p>
-                        <p><strong>Phone:</strong> <span id="restaurantPhone">Loading...</span></p>
-                        <p><strong>Email:</strong> <span id="restaurantEmail">Loading...</span></p>
-                        <p><strong>Address:</strong> <span id="restaurantAddress">Loading...</span></p>
-                    </div>
-                    <button class="btn btn-secondary">Edit Information</button>
+                    <p><strong>Name:</strong> <span id="restaurantName"></span></p>
+                    <p><strong>Phone:</strong> <span id="restaurantPhone"></span></p>
+                    <p><strong>Email:</strong> <span id="restaurantEmail"></span></p>
+                    <p><strong>Address:</strong> <span id="restaurantAddress"></span></p>
                 </div>
             </div>
+
         </main>
     </div>
 
-    <!-- Donation Modal -->
-    <div class="modal" id="donationModal">
-        <div class="modal-content">
-            <div class="modal-header">
-                <h2>List New Food Donation</h2>
-                <button class="modal-close" onclick="closeDonationModal()">&times;</button>
-            </div>
-            <form id="donationForm">
-                <div class="form-group">
-                    <label for="foodItem">Food Item *</label>
-                    <input type="text" id="foodItem" required>
-                </div>
-                <div class="form-group">
-                    <label for="quantity">Quantity (in kg) *</label>
-                    <input type="number" id="quantity" min="1" required>
-                </div>
-                <div class="form-group">
-                    <label for="description">Description</label>
-                    <textarea id="description" rows="3"></textarea>
-                </div>
-                <div class="form-group">
-                    <label for="pickupTime">Available for Pickup</label>
-                    <input type="datetime-local" id="pickupTime">
-                </div>
-                <div class="modal-actions">
-                    <button type="button" class="btn btn-secondary" onclick="closeDonationModal()">Cancel</button>
-                    <button type="submit" class="btn btn-primary">List Food</button>
-                </div>
-            </form>
+    <!-- Modal -->
+    <!-- Modal -->
+<div class="modal" id="donationModal">
+    <div class="modal-content">
+        <div class="modal-header">
+            <h2>🍱 List New Food</h2>
+            <button class="modal-close" onclick="closeDonationModal()">&times;</button>
         </div>
-    </div>
 
+        <form id="donationForm" class="donation-form">
+
+            <div class="form-group">
+                <label for="foodItem">Food Name *</label>
+                <input type="text" id="foodItem" placeholder="e.g. Biryani, Bread, Dal" required>
+            </div>
+
+            <div class="form-row">
+                <div class="form-group">
+                    <label for="quantity">Quantity (kg) *</label>
+                    <input type="number" id="quantity" placeholder="e.g. 5" min="1" required>
+                </div>
+                <div class="form-group">
+                    <label for="expiryTime">Best Before</label>
+                    <input type="time" id="expiryTime">
+                </div>
+            </div>
+
+            <div class="form-group">
+                <label for="foodNotes">Notes</label>
+                <textarea id="foodNotes" rows="2"
+                    placeholder="e.g. Contains nuts, suitable for 20 people"></textarea>
+            </div>
+
+            <div class="modal-actions">
+                <button type="button" class="btn btn-secondary"
+                    onclick="closeDonationModal()">Cancel</button>
+                <button type="submit" class="btn btn-primary">Add Donation</button>
+            </div>
+
+        </form>
+    </div>
+</div>
     <script src="restaurant-dashboard.js"></script>
+
 </body>
 </html>

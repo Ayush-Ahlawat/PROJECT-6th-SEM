@@ -7,6 +7,7 @@
     <link rel="stylesheet" href="restaurant-dashboard.css">
 </head>
 <body>
+
     <nav class="navbar">
         <div class="container">
             <div class="nav-content">
@@ -23,6 +24,8 @@
     </nav>
 
     <div class="dashboard-container">
+
+        <!-- Sidebar -->
         <aside class="sidebar">
             <ul class="sidebar-menu">
                 <li class="menu-item active" data-page="overview">
@@ -48,7 +51,10 @@
             </ul>
         </aside>
 
+        <!-- Main -->
         <main class="main-content">
+
+            <!-- Overview -->
             <div class="page active" id="overview">
                 <div class="page-header">
                     <h1>Dashboard Overview</h1>
@@ -58,173 +64,72 @@
                     <div class="stat-card">
                         <div class="stat-icon">🍽️</div>
                         <div class="stat-info">
-                            <div class="stat-number">12</div>
-                            <div class="stat-label">Total Donations Received</div>
+                            <div class="stat-number">--</div>
+                            <div class="stat-label">Total Donations</div>
                         </div>
                     </div>
                     <div class="stat-card">
                         <div class="stat-icon">⚖️</div>
                         <div class="stat-info">
-                            <div class="stat-number">180 kg</div>
+                            <div class="stat-number">--</div>
                             <div class="stat-label">Food Received</div>
-                        </div>
-                    </div>
-                    <div class="stat-card">
-                        <div class="stat-icon">👥</div>
-                        <div class="stat-info">
-                            <div class="stat-number">600+</div>
-                            <div class="stat-label">People Fed</div>
-                        </div>
-                    </div>
-                    <div class="stat-card">
-                        <div class="stat-icon">🤝</div>
-                        <div class="stat-info">
-                            <div class="stat-number">8</div>
-                            <div class="stat-label">Active Restaurants</div>
                         </div>
                     </div>
                 </div>
 
                 <div class="section-card">
                     <h2>Recent Activity</h2>
-                    <div class="activity-list">
-                        <div class="activity-item">
-                            <div class="activity-icon">✅</div>
-                            <div class="activity-info">
-                                <div class="activity-title">Donation Received</div>
-                                <div class="activity-meta">Green Curry Restaurant • 15 kg • 2 hours ago</div>
-                            </div>
-                        </div>
-                        <div class="activity-item">
-                            <div class="activity-icon">📤</div>
-                            <div class="activity-info">
-                                <div class="activity-title">Request Sent</div>
-                                <div class="activity-meta">Spice Garden • 10 kg • 5 hours ago</div>
-                            </div>
-                        </div>
-                    </div>
+                    <p>No recent activity</p>
                 </div>
             </div>
 
+            <!-- 🔥 AVAILABLE FOOD (DYNAMIC) -->
             <div class="page" id="available">
                 <div class="page-header">
                     <h1>Available Food Nearby</h1>
                 </div>
 
-                <div class="requests-list">
-                    <div class="request-card">
-    <div class="request-header">
-        <div class="ngo-info">
-            <h3>Pahalwan Dhaba</h3>
-            <p>📍 Behind Garden Estate Power House, Nathupur, Sector 24, Gurugram • 2.7 km away</p>
-        </div>
-        <span class="request-time">Recently</span>
-    </div>
-    <div class="request-body">
-        <p><strong>Food Available:</strong> Roti, Sabzi, Dal</p>
-        <p><strong>Quantity:</strong> 15-25 kg</p>
-        <p><strong>Can Serve:</strong> ~70 people</p>
-        <p><strong>Pickup By:</strong> Today</p>
-    </div>
-    <div class="request-actions">
-        <button class="btn btn-success">Request This Food</button>
-        <button class="btn btn-secondary">View Details</button>
+                <!-- 🔥 THIS WILL BE FILLED BY JS -->
+                <div class="requests-list"></div>
+            </div>
 
-        <!-- Directions Button -->
-        <a href="https://www.google.com/maps/place/Pahalwan+Dhaba/@28.4849688,77.0778036,15z/data=!4m6!3m5!1s0x390d192e0bd61631:0x52debdebe7c059d4!8m2!3d28.4849815!4d77.0958636!16s%2Fg%2F12hpkyrml?entry=ttu&g_ep=EgoyMDI2MDMyNC4wIKXMDSoASAFQAw%3D%3D"
-           target="_blank"
-           class="btn btn-map">Directions</a>
-    </div>
-</div>
-
-
-<div class="request-card">
-    <div class="request-header">
-        <div class="ngo-info">
-            <h3>Gaurav da Dhaba</h3>
-            <p>📍 Mehrauli-Gurgaon Rd, Sultanpur, New Delhi • 11.2 km away</p>
-        </div>
-        <span class="request-time">Recently</span>
-    </div>
-    <div class="request-body">
-        <p><strong>Food Available:</strong> North Indian Meals</p>
-        <p><strong>Quantity:</strong> 10-20 kg</p>
-        <p><strong>Can Serve:</strong> ~50 people</p>
-        <p><strong>Pickup By:</strong> Evening</p>
-    </div>
-    <div class="request-actions">
-        <button class="btn btn-success">Request This Food</button>
-        <button class="btn btn-secondary">View Details</button>
-
-        <!-- Directions Button -->
-        <a href="https://www.google.com/maps/place/Gaurav+da+Dhaba/@28.5054772,77.1698986,15z/data=!4m6!3m5!1s0x390d1e41b2f6b399:0x98bb9d18957cfb22!8m2!3d28.5019321!4d77.1684824!16s%2Fg%2F11g6pydzc_?entry=ttu&g_ep=EgoyMDI2MDMyNC4wIKXMDSoASAFQAw%3D%3D"
-           target="_blank"
-           class="btn btn-map">Directions</a>
-    </div>
-</div>
-
+            <!-- Requests -->
             <div class="page" id="requests">
                 <div class="page-header">
                     <h1>My Requests</h1>
                 </div>
-                <p class="empty-state">No pending requests</p>
+                <p class="empty-state">No requests yet</p>
             </div>
 
+            <!-- History -->
             <div class="page" id="history">
                 <div class="page-header">
                     <h1>Donation History</h1>
                 </div>
-
-                <div class="history-table">
-                    <table>
-                        <thead>
-                            <tr>
-                                <th>Date</th>
-                                <th>Restaurant</th>
-                                <th>Food Item</th>
-                                <th>Quantity</th>
-                                <th>Status</th>
-                            </tr>
-                        </thead>
-                        <tbody>
-                            <tr>
-                                <td>Feb 01, 2026</td>
-                                <td>Green Curry Restaurant</td>
-                                <td>Rice & Curry</td>
-                                <td>15 kg</td>
-                                <td><span class="status-badge success">Received</span></td>
-                            </tr>
-                            <tr>
-                                <td>Jan 31, 2026</td>
-                                <td>Spice Garden</td>
-                                <td>Bread & Curry</td>
-                                <td>10 kg</td>
-                                <td><span class="status-badge success">Received</span></td>
-                            </tr>
-                        </tbody>
-                    </table>
-                </div>
+                <p class="empty-state">No history yet</p>
             </div>
 
+            <!-- Profile -->
             <div class="page" id="profile">
                 <div class="page-header">
                     <h1>Settings</h1>
                 </div>
 
                 <div class="profile-section">
-                    <h2>Organization Information</h2>
-                    <div class="profile-info" id="profileInfo">
-                        <p><strong>NGO Name:</strong> <span id="ngoName">Loading...</span></p>
-                        <p><strong>Phone:</strong> <span id="ngoPhone">Loading...</span></p>
-                        <p><strong>Email:</strong> <span id="ngoEmail">Loading...</span></p>
-                        <p><strong>Address:</strong> <span id="ngoAddress">Loading...</span></p>
+                    <h2>Organization Info</h2>
+                    <div class="profile-info">
+                        <p><strong>Name:</strong> <span id="ngoName"></span></p>
+                        <p><strong>Phone:</strong> <span id="ngoPhone"></span></p>
+                        <p><strong>Email:</strong> <span id="ngoEmail"></span></p>
+                        <p><strong>Address:</strong> <span id="ngoAddress"></span></p>
                     </div>
-                    <button class="btn btn-secondary">Edit Information</button>
                 </div>
             </div>
+
         </main>
     </div>
 
     <script src="ngo-dashboard.js"></script>
+
 </body>
 </html>

@@ -338,3 +338,39 @@
     <script src="script.js"></script>
 </body>
 </html>
+<script>
+const userId = localStorage.getItem("userId");
+const role = localStorage.getItem("role");
+
+if (userId && role) {
+    if (role === "restaurant") {
+        window.location.href = "restaurant-dashboard.html";
+    } else if (role === "ngo") {
+        window.location.href = "ngo-dashboard.html";
+    }
+}
+</script>
+<script src="script.js"></script>
+
+<!-- ✅ ADD THIS at the very bottom -->
+<script>
+document.addEventListener("DOMContentLoaded", () => {
+    const userId = localStorage.getItem("userId");
+    const role   = localStorage.getItem("role");
+
+    if (userId && role) {
+        if (role === "restaurant") {
+            window.location.href = "restaurant-dashboard.html";
+        } else if (role === "ngo") {
+            window.location.href = "ngo-dashboard.html";
+        }
+    }
+
+    // ✅ wire up buttons on index page to login
+    document.querySelectorAll('.btn-outline, .nav-cta, .floating-cta').forEach(btn => {
+        btn.addEventListener('click', () => {
+            window.location.href = 'get-started.html';
+        });
+    });
+});
+</script>
